@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="/atribucion.js" defer></script>
+<title>Demo: Tablero de Ecommerce en Vivo | Kiss My Site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mirá en vivo cómo se ve un tablero de ecommerce con ventas, productos, campañas, clientes y envíos en un solo lugar. Pedí el tuyo.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://kissmy.site/demo/tablero-ecommerce">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="stylesheet" href="/assets/kms-shared.min.css">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M7NT6F3');</script>
+<!-- End Google Tag Manager -->
+<style>
+.demo-frame{ max-width:1180px; margin:0 auto; padding:0; overflow:hidden; }
+.demo-frame-bar{ display:flex; align-items:center; gap:7px; padding:13px 16px; border-bottom:1px solid var(--line); }
+.demo-frame-bar .dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+.demo-frame-bar .url{ margin-left:10px; font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:var(--muted); }
+.demo-frame iframe{ display:block; width:100%; height:780px; border:0; background:#f3f4f6; }
+@media (max-width:760px){ .demo-frame iframe{ height:1400px; } }
+.demo-open{ text-align:center; margin-top:20px; }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7NT6F3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<canvas id="galaxy"></canvas>
+
+<div class="page">
+
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <filter id="navGlassFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" xChannelSelector="R" yChannelSelector="G" scale="18" />
+    </filter>
+  </defs>
+</svg>
+
+<nav id="siteNav">
+  <a class="logo" href="/"><img src="/images/logo-lips.png" alt="Kiss My Site" style="height:28px;width:auto;">kiss my site</a>
+  <ul class="navlinks">
+    <li><a href="/#pillars">Qué hacemos</a></li>
+    <li><a href="/#packs">Packs</a></li>
+    <li><a href="/#services">Servicios</a></li>
+    <li><a href="/#clients">Clientes</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-cta" href="#pseo-contact">Hablemos</a>
+    <button class="navburger" id="navBurger" aria-label="Abrir menú" aria-expanded="false"><span class="bar"></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">&times;</button>
+  <ul>
+    <li><a href="/" data-close>Inicio</a></li>
+    <li><a href="/#pillars" data-close>Qué hacemos</a></li>
+    <li><a href="/#packs" data-close>Packs</a></li>
+    <li><a href="/#services" data-close>Servicios</a></li>
+    <li><a href="/#clients" data-close>Clientes</a></li>
+  </ul>
+  <a class="mm-cta" href="#pseo-contact" data-close>Hablemos &rarr;</a>
+</div>
+
+<div class="whatsapp-float" id="whatsappFloat-wrap">
+  <a class="whatsapp-float" id="whatsappFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5.02L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.86 14.02c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.31-1.63-.6-2.86-1.24-4.73-4.13-4.87-4.32-.14-.19-1.17-1.55-1.17-2.96 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.27.37-.22.62-.13.26.09 1.62.77 1.9.91.28.14.46.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+  </a>
+</div>
+
+<!-- Hero -->
+<section class="section center" data-hue="263">
+  <div class="svc2-hero-copy" style="max-width:1080px;margin:0 auto;text-align:center;">
+    <div class="eyebrow">&middot; Demo en vivo</div>
+    <h1 style="max-width:none;font-size:clamp(2.4rem,6vw,4.6rem);">Así se ve tomar decisiones con datos, no con intuición</h1>
+    <p class="lede" style="max-width:62ch;margin-left:auto;margin-right:auto;">Este es un tablero real, armado para un ecommerce de ejemplo: ventas, productos, campañas, clientes y envíos, todo en un solo lugar y actualizado todos los días. Movelo, filtrá, mirá los números. Así es como trabajamos con nuestros clientes.</p>
+  </div>
+</section>
+
+<!-- Demo embebido -->
+<section class="section" data-hue="268" style="padding-top:0;">
+  <div class="demo-frame glass glow-card">
+    <div class="demo-frame-bar">
+      <span class="dot" style="background:#ff5f57;"></span>
+      <span class="dot" style="background:#febc2e;"></span>
+      <span class="dot" style="background:#28c840;"></span>
+      <span class="url">kissmy.site/demo/tablero-ecommerce</span>
+    </div>
+    <iframe src="/demo/tablero" title="Demo: tablero de ecommerce" loading="lazy"></iframe>
+  </div>
+  <div class="demo-open">
+    <a class="pill pill-ghost" href="/demo/tablero" target="_blank" rel="noopener">Abrir en pantalla completa &#8599;</a>
+  </div>
+</section>
+
+<!-- CTA final y formulario -->
+<section class="section" id="pseo-contact" data-hue="276">
+  <div class="final-grid">
+    <div class="final-copy">
+      <div class="eyebrow">&middot; ¿Te gustó?</div>
+      <h2 class="sf-heading" style="text-align:left;margin:0 0 20px;max-width:none;">Si tu negocio necesita un tablero así, hablemos</h2>
+      <p style="color:var(--muted);font-size:0.98rem;margin:0 0 24px;max-width:52ch;">Dejanos tus datos y te mostramos cómo armar el tuyo: con tus propios números, tus productos y tus canales de venta.</p>
+    </div>
+    <div class="svc2-form-card glass glow-card">
+      <h3>Quiero mi propio tablero</h3>
+      <p>Todos los campos marcados con * son obligatorios.</p>
+      <form class="contact-form svc2-form" id="svc2form-demo-tablero">
+        <div><label for="f-name">Nombre completo *</label><input id="f-name" name="name" required></div>
+        <div><label for="f-email">Email corporativo *</label><input id="f-email" name="email" type="email" required></div>
+        <div><label for="f-company">Empresa *</label><input id="f-company" name="company" required></div>
+        <div><label for="f-phone">Teléfono / WhatsApp</label><input id="f-phone" name="phone" type="tel"></div>
+        <!-- Atribución: los completa atribucion.js. Dejarlos vacíos. -->
+        <input type="hidden" name="utm_term"         data-attr="utm_term">
+        <input type="hidden" name="utm_campaign"     data-attr="utm_campaign">
+        <input type="hidden" name="utm_source"       data-attr="utm_source">
+        <input type="hidden" name="utm_medium"       data-attr="utm_medium">
+        <input type="hidden" name="utm_content"      data-attr="utm_content">
+        <input type="hidden" name="gclid"            data-attr="gclid">
+        <input type="hidden" name="gbraid"           data-attr="gbraid">
+        <input type="hidden" name="wbraid"           data-attr="wbraid">
+        <input type="hidden" name="fbclid"           data-attr="fbclid">
+        <input type="hidden" name="landing_inicial"  data-attr="landing_inicial">
+        <input type="hidden" name="referrer_inicial" data-attr="referrer_inicial">
+        <input type="hidden" name="primera_visita"   data-attr="primera_visita">
+        <label class="hp-field" aria-hidden="true"><input type="text" name="_hp" tabindex="-1" autocomplete="off"></label>
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" aria-hidden="true">
+        <div class="full"><button class="pill pill-glow" type="submit">Quiero mi tablero &rarr;</button></div>
+      </form>
+      <div class="svc2-success" id="svc2success-demo-tablero">
+        <h3>¡Gracias! 🎉</h3>
+        <p>Te contactamos a la brevedad para mostrarte cómo armamos el tuyo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script src="/assets/kms-shared.min.js" defer></script>
+</body>
+</html>

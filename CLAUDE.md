@@ -82,5 +82,8 @@ Each panel has its own radial-gradient combo (see `reference.html`) — don't fl
 2. **Content silently invisible after transition**: root cause was many individually-timed sub-tweens per panel + no `killTweensOf()` before re-animating, causing GSAP overwrite conflicts that could leave text at `opacity:0` after an interrupted transition. Fixed by animating the whole content block as one unit (see Snap transition section above).
 3. **Contact panel headline clipping**: the Contact panel has more content than other heroes (headline + copy + 3-field form + button), so it uses a `.panel-content--compact` variant with a smaller headline and tighter `clamp()`-based gaps that compress automatically on short viewports.
 
+## Content style (applies to all copy on this site, any language, any page)
+Never use em dashes ("—") in body copy, headlines, or any user-facing text. Rephrase as two sentences, or use a comma, instead. This applies everywhere going forward: pSEO pages, landing pages, forms, etc. (Em dashes are fine in code comments or internal docs like this file.)
+
 ## Note for assistant
 The user is non-technical (works in marketing/agency, not engineering). Briefly explain what each command/change does in plain language. Use Plan Mode for anything touching the snap-transition JS or panel structure. Pause for approval after each major step. If asked to change animation timing or logic, re-read the "Snap transition" section above first and flag if the request would reintroduce a previously-fixed bug pattern.
