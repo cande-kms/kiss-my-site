@@ -22,9 +22,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .demo-frame-bar{ display:flex; align-items:center; gap:7px; padding:13px 16px; border-bottom:1px solid var(--line); }
 .demo-frame-bar .dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
 .demo-frame-bar .url{ margin-left:10px; font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:var(--muted); }
-.demo-frame iframe{ display:block; width:100%; height:780px; border:0; background:#f3f4f6; }
-@media (max-width:760px){ .demo-frame iframe{ height:1400px; } }
-.demo-open{ text-align:center; margin-top:20px; }
+.demo-live{ position:relative; height:780px; overflow:hidden; background:#f3f4f6; }
+.demo-live iframe{ display:block; width:100%; height:100%; border:0; transition:filter .7s ease; }
+.demo-live.locked iframe{ filter:blur(8px) saturate(1.05); pointer-events:none; }
+.demo-lock-veil{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center; background:rgba(9,10,18,0); transition:background .7s ease; pointer-events:none; }
+.demo-live.locked .demo-lock-veil{ background:rgba(9,10,18,.55); }
+.demo-lock-veil > div{ opacity:0; transform:translateY(12px); transition:opacity .5s ease .2s, transform .5s ease .2s; max-width:380px; }
+.demo-live.locked .demo-lock-veil > div{ opacity:1; transform:none; pointer-events:auto; }
+.demo-lock-veil p{ color:#fff; font-weight:600; font-size:1.05rem; margin:0 0 16px; text-shadow:0 2px 16px rgba(0,0,0,.5); }
+@media (max-width:760px){ .demo-live{ height:620px; } }
 </style>
 </head>
 <body>
@@ -96,12 +102,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="dot" style="background:#28c840;"></span>
       <span class="url">kissmy.site/demo/tablero-ecommerce</span>
     </div>
-    <iframe src="/demo/tablero" title="Demo: tablero de ecommerce" loading="lazy"></iframe>
-  </div>
-  <div class="demo-open">
-    <a class="pill pill-ghost" href="/demo/tablero" target="_blank" rel="noopener">Abrir en pantalla completa &#8599;</a>
+    <div class="demo-live" id="demoLive">
+      <iframe id="demoIframe" src="/demo/tablero" title="Demo: tablero de ecommerce" loading="lazy"></iframe>
+      <div class="demo-lock-veil">
+        <div>
+          <p>Esto es solo una prueba. ¿Querés tu propio tablero con los números de tu negocio?</p>
+          <a class="pill pill-glow" href="#pseo-contact">Sí, quiero el mío &rarr;</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+(function(){
+  var MAX_CLICKS = 9;
+  var count = 0, locked = false;
+  var wrap = document.getElementById('demoLive');
+  var frame = document.getElementById('demoIframe');
+  function lock(){
+    if(locked) return;
+    locked = true;
+    wrap.classList.add('locked');
+    var target = document.getElementById('pseo-contact');
+    setTimeout(function(){ if(target) target.scrollIntoView({behavior:'smooth', block:'start'}); }, 650);
+  }
+  frame.addEventListener('load', function(){
+    try {
+      frame.contentWindow.document.addEventListener('click', function(){
+        if(locked) return;
+        count++;
+        if(count >= MAX_CLICKS) lock();
+      }, true);
+    } catch(e) {}
+  });
+})();
+</script>
 
 <!-- CTA final y formulario -->
 <section class="section" id="pseo-contact" data-hue="276">
