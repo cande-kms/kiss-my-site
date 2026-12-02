@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tablero en Vivo | Omni Pill</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F9F1E7; --maroon:#3A0E0E; --wine:#6E2634; --brown:#7F6048; --tan:#C9A98C; --body-light:#5E4636; --body-dark:#E8DACB;
+}
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:'Albert Sans', Arial, sans-serif; font-weight:300; background:var(--cream); }
+
+.bar{ display:flex; align-items:center; justify-content:space-between; padding:28px clamp(24px,6vw,96px); background:var(--cream); }
+.bar img{ height:30px; width:auto; display:block; }
+.bar .tag{ font-size:0.78rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--brown); }
+
+.hero{ background:var(--cream); color:var(--maroon); padding:40px clamp(24px,6vw,128px) 96px; }
+.hero .eyebrow{ font-size:0.95rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--wine); margin:0 0 20px; }
+.hero h1{ font-size:clamp(2.6rem,7.4vw,6.4rem); line-height:1.04; letter-spacing:0.01em; text-transform:uppercase; margin:0 0 28px; font-weight:300; max-width:22ch; }
+.hero p{ font-size:clamp(1.05rem,1.6vw,1.3rem); line-height:1.5; color:var(--body-light); max-width:56ch; margin:0; }
+
+.stage{ background:var(--maroon); padding:clamp(32px,5vw,80px) clamp(24px,6vw,128px) clamp(56px,7vw,96px); }
+.stage .eyebrow{ font-size:0.85rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--tan); margin:0 0 24px; }
+.frame{ border:1px solid var(--tan); background:#F3F4F6; overflow:hidden; }
+.frame iframe{ display:block; width:100%; height:860px; border:0; }
+@media (max-width:760px){ .frame iframe{ height:1500px; } }
+.foot-row{ display:flex; justify-content:space-between; align-items:center; margin-top:28px; flex-wrap:wrap; gap:12px; }
+.foot-row p{ font-size:0.78rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--tan); margin:0; }
+.foot-row a{ font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--cream); text-decoration:none; border:1px solid var(--tan); padding:12px 22px; border-radius:2px; }
+.foot-row a:hover{ background:var(--tan); color:var(--maroon); }
+.credit{ text-align:center; padding:18px; }
+.credit p{ margin:0; font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--brown); opacity:0.75; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <img src="/images/logo-omnipill.png" alt="Omni Pill">
+  <div class="tag">Demo en vivo</div>
+</div>
+
+<section class="hero">
+  <p class="eyebrow">Omni Pill &middot; Dashboard</p>
+  <h1>El tablero que hace crecer tu negocio</h1>
+  <p>Así se ve tu negocio cuando todos los números viven en un solo lugar. Movelo, filtrá, explorá: es completamente interactivo, sin límites.</p>
+</section>
+
+<section class="stage">
+  <p class="eyebrow">Resumen de ventas &middot; Datos de ejemplo</p>
+  <div class="frame">
+    <iframe src="/demo/tablero" title="Tablero de ecommerce en vivo" loading="lazy"></iframe>
+  </div>
+  <div class="foot-row">
+    <p>Omni Pill &middot; Tablero en vivo</p>
+    <a href="/demo/tablero" target="_blank" rel="noopener">Abrir en pantalla completa</a>
+  </div>
+</section>
+
+<div class="credit">
+  <p>Hecho por Kiss My Site</p>
+</div>
+
+</body>
+</html>
